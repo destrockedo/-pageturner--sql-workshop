@@ -68,3 +68,29 @@ GROUP BY a.author_id, a.first_name, a.last_name;
 SELECT CONCAT(c.first_name, ' ', c.last_name) AS customer_name, COUNT(o.order_id) AS order_count
 FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id
 GROUP BY c.customer_id, c.first_name, c.last_name;
+
+-- Q21
+SELECT b.title, ROUND(AVG(r.rating), 1) AS average_rating
+FROM books b INNER JOIN reviews r ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title;
+
+-- Q22
+SELECT * FROM books WHERE price > (SELECT AVG(price) FROM books);
+
+-- Q23
+SELECT * FROM books b
+WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.book_id = b.book_id);
+
+-- Q24
+SELECT * FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id);
+
+-- Q25
+SELECT b.title, COUNT(r.review_id) AS total_reviews
+FROM books b INNER JOIN reviews r ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title ORDER BY total_reviews DESC, b.book_id LIMIT 1;
+
+-- Q26
+SELECT b.title, SUM(oi.quantity) AS total_copies
+FROM books b INNER JOIN order_items oi ON b.book_id = oi.book_id
+GROUP BY b.book_id, b.title ORDER BY total_copies DESC, b.book_id LIMIT 1;
